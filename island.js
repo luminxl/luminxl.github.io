@@ -63,11 +63,18 @@ box(2.8,.07,3.25,0x99978a,0,.025,0,charging);
 for(let i=0;i<9;i++)for(let j=0;j<7;j++)box(.29,.025,.42,[0xb5b1a2,0xa9a99d,0xbcb6a7][(i+j)%3],-1.2+j*.4,.072,-1.43+i*.35,charging);
 for(const x of [-.93,.93])box(.035,.012,2.35,0xe9e1c9,x,.092,.12,charging);
 const car=new T.Group();charging.add(car);car.position.set(0,.1,.35);
-const paint=0x78958c,glass=0x344d52;
-oval(0,.26,0,.73,.24,1.13,paint,car);box(1.24,.25,1.65,paint,0,.25,0,car);oval(0,.51,-.12,.58,.29,.7,glass,car);oval(0,.72,-.12,.49,.075,.49,paint,car);
-for(const x of [-.65,.65])for(const z of [-.65,.65]){const wheel=cyl(.23,.23,.17,0x252b2b,x,.22,z,car,32);wheel.rotation.z=Math.PI/2;const hub=cyl(.135,.135,.18,0xb4b9b4,x,.22,z,car,24);hub.rotation.z=Math.PI/2;}
-for(const x of [-.44,.44]){box(.31,.09,.045,0xf7efcf,x,.31,1.03,car);box(.3,.075,.045,0xa43d32,x,.31,-1.03,car);oval(x*1.55,.48,.32,.12,.065,.09,paint,car);}
-box(.46,.12,.025,0xf3f1df,0,.2,1.08,car);
+const paint=0xf0f1ed,glass=0x25343a;
+const pearl=new T.MeshPhysicalMaterial({color:paint,metalness:.38,roughness:.26,clearcoat:1,clearcoatRoughness:.16});
+const black=new T.MeshPhysicalMaterial({color:0x171d21,metalness:.15,roughness:.23,clearcoat:1});
+function shell(sections,material){const points=[],idx=[],n=64;for(const [z,w,lo,hi] of sections){for(let i=0;i<n;i++){const a=i/n*Math.PI*2,cs=Math.cos(a),sn=Math.sin(a);points.push(w*Math.sign(cs)*Math.pow(Math.abs(cs),.36),(lo+hi)/2+(hi-lo)/2*Math.sign(sn)*Math.pow(Math.abs(sn),.42),z)}}for(let j=0;j<sections.length-1;j++)for(let i=0;i<n;i++){const a=j*n+i,b=j*n+(i+1)%n;idx.push(a,b,a+n,b,b+n,a+n)}for(let i=1;i<n-1;i++){idx.push(0,i+1,i);const k=(sections.length-1)*n;idx.push(k,k+i,k+i+1)}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(points,3));geo.setIndex(idx);geo.computeVertexNormals();material.side=T.DoubleSide;const m=new T.Mesh(geo,material);m.castShadow=true;m.receiveShadow=true;car.add(m);return m}
+shell([[-1.12,.48,.19,.44],[-1.06,.65,.13,.56],[-.92,.71,.12,.62],[-.65,.72,.12,.64],[.35,.72,.12,.63],[.78,.71,.13,.59],[1.02,.65,.16,.51],[1.1,.49,.22,.43]],pearl);
+shell([[-.91,.45,.55,.68],[-.78,.56,.55,.85],[-.56,.60,.55,.96],[.05,.60,.55,.97],[.27,.57,.55,.91],[.58,.48,.55,.69]],black);
+shell([[-.78,.45,.84,.86],[-.56,.55,.94,.97],[.05,.55,.95,.98],[.27,.49,.89,.92]],black);
+for(const x of [-1,1]){for(const z of [-.67,.67]){const wheel=cyl(.235,.235,.16,0x202326,x*.69,.235,z,car,48);wheel.rotation.z=Math.PI/2;const hub=cyl(.17,.17,.17,0x34383b,x*.70,.235,z,car,40);hub.rotation.z=Math.PI/2;for(let k=0;k<10;k++){const a=k*Math.PI/5;const spoke=box(.012,.105,.022,0xc9cecf,x*.79,.235+Math.cos(a)*.105,z+Math.sin(a)*.105,car);spoke.rotation.x=a;}const cap=cyl(.048,.048,.18,0x777d80,x*.71,.235,z,car,24);cap.rotation.z=Math.PI/2;const arch=mesh(new T.TorusGeometry(.253,.014,8,40,Math.PI),0x34383b,x*.718,.235,z,car);arch.rotation.set(0,Math.PI/2,0);}
+box(.028,.085,1.0,0x25282a,x*.715,.17,0,car);for(const z of [-.35,.22]){box(.025,.035,.13,0x444b4d,x*.72,.53,z,car);box(.008,.31,.009,0x9da4a3,x*.723,.39,z-.22,car);}box(.035,.30,.045,0x151b1e,x*.59,.75,-.12,car);oval(x*.69,.64,.39,.075,.038,.055,0x22282b,car);}
+for(const z of [-1.055,1.055]){const panel=oval(0,.405,z,.60,.145,.065,0x161c20,car);panel.material=black;for(const x of [-.44,.44]){const lamp=mesh(new T.TorusGeometry(.096,.016,12,48),z>0?0xddefff:0xc74339,x,.41,z+Math.sign(z)*.055,car);lamp.material=new T.MeshStandardMaterial({color:z>0?0xe8f5ff:0xd54a40,emissive:z>0?0x91b9dc:0x7a1815,emissiveIntensity:.5});oval(x,.41,z+Math.sign(z)*.049,.077,.077,.018,0x39474e,car);}box(.43,.07,.025,0x202629,0,.245,z+Math.sign(z)*.045,car);box(.93,.075,.06,0x23292a,0,.16,z,car);}
+const port=oval(0,.615,.66,.19,.018,.19,0x252b2e,car);port.material=black;
+const logo=box(.065,.055,.016,0xc5cbd0,0,.425,1.12,car);
 box(.37,.82,.32,0x4d5e50,-.95,.51,-1.15,charging);box(.28,.32,.035,0xddd9c8,-.95,.67,-.97,charging);box(.18,.13,.04,0x375a58,-.95,.73,-.945,charging);box(.06,.06,.045,0x9ed18a,-.95,.57,-.945,charging);
 const cable=new T.CatmullRomCurve3([new T.Vector3(-.78,.62,-1.12),new T.Vector3(-1.05,.18,-.95),new T.Vector3(-.96,.15,-.42),new T.Vector3(-.68,.38,-.2)]);mesh(new T.TubeGeometry(cable,32,.023,8,false),0x303a34,0,0,0,charging);
 for(const x of [-1.3,1.3]){box(.11,1.65,.11,wood,x,.86,-1.45,charging);box(.11,1.65,.11,wood,x,.86,-.65,charging)}box(2.85,.12,1.05,wood,0,1.66,-1.05,charging);const shelter=new T.Group();shelter.position.z=-1.05;charging.add(shelter);roof(shelter,2.95,1.25,1.72);
