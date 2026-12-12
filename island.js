@@ -23,7 +23,19 @@ const zen=group(-2.9,2.05,'seam','Zen garden · Seam Carving');box(1.9,.07,1.55,
 const water=new T.MeshStandardMaterial({color:0x397e78,roughness:.19,metalness:.15});const pond=new T.Mesh(new T.CircleGeometry(1,80),water);pond.rotation.x=-Math.PI/2;pond.position.set(0,.038,.35);pond.scale.set(1.65,1.95,1);root.add(pond);for(let i=0;i<42;i++){const a=i/42*Math.PI*2;oval(Math.cos(a)*1.66,.08,.35+Math.sin(a)*1.96,.13+rand()*.12,.09+rand()*.12,.13+rand()*.13,[0x747c70,0x96998a,0xa7a596][i%3])}
 const fish=[];for(let i=0;i<5;i++){const g=new T.Group();root.add(g);oval(0,0,0,.13,.035,.055,i%2?0xe7a46e:0xf4e9d7,g);oval(.015,.025,0,.055,.013,.04,0xb95d38,g);const tail=mesh(new T.ConeGeometry(.065,.12,3),0xe4c8a0,-.15,0,0,g);tail.rotation.z=-Math.PI/2;fish.push(g)}
 const bridge=new T.Group();root.add(bridge);bridge.position.set(0,0,.5);for(let i=0;i<21;i++){const x=-1.65+i*.165,y=.12+.58*(1-(x/1.8)**2);box(.16,.09,.66,red,x,y,0,bridge);for(const z of [-.39,.39]){if(i%4===0)box(.065,.36,.065,red,x,y+.19,z,bridge);if(i<20){const u=x+.165,v=.12+.58*(1-(u/1.8)**2);branch([x,y+.35,z],[u,v+.35,z],.045,red,bridge)}}}
-function tree(x,z,s,pink){const g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(s);root.add(g);branch([0,0,0],[.12,.95,.02],.14,wood,g);for(let i=0;i<7;i++){const a=i*2.4,xx=Math.cos(a)*(.35+rand()*.35),zz=Math.sin(a)*(.35+rand()*.35),yy=1.05+rand()*.65;branch([.1,.65,0],[xx,yy,zz],.065,wood,g);for(let j=0;j<7;j++){const q=j*2.4;oval(xx+Math.cos(q)*.23,yy+rand()*.28,zz+Math.sin(q)*.23,.23+rand()*.13,.18+rand()*.1,.23+rand()*.13,pink?[0xe5a0a7,0xf2c0bd,0xf7d5ca][j%3]:[0x55734d,0x77915b,0x9aab70][j%3],g)}}}
+function tree(x,z,s,pink){
+const g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(s);root.add(g);
+const bark=0x766653, palette=pink?[0xf5d9df,0xe7a9bf,0xffeef0,0xc98ca7]:[0x526c39,0x78934c,0x9baa61,0x3e603c];
+const leaves=[],twigs=[];
+function grow(a,b,r,depth){branch(a,b,r,bark,g);if(depth===0){for(let k=0;k<9;k++){const angle=rand()*6.283,dist=rand()*.13;leaves.push([b[0]+Math.cos(angle)*dist,b[1]+(rand()-.4)*.15,b[2]+Math.sin(angle)*dist,rand()]);}return}
+for(let k=0;k<3;k++){const angle=rand()*6.283,len=(.23+rand()*.22)*depth;const c=[b[0]+Math.cos(angle)*len,b[1]+len*(.35+rand()*.55),b[2]+Math.sin(angle)*len];grow(b,c,r*.48,depth-1)}}
+branch([0,0,0],[.06,.62,.02],.115,bark,g);branch([.06,.62,.02],[-.08,1.12,.04],.075,bark,g);
+for(let i=0;i<7;i++){const a=i*2.39996;grow([.03,.55+i*.085,0],[Math.cos(a)*(.28+rand()*.25),1.02+i*.095,Math.sin(a)*(.28+rand()*.25)],.045,2)}
+const geo=new T.SphereGeometry(1,7,5),material=new T.MeshStandardMaterial({color:0xffffff,roughness:.85});const count=leaves.length*(pink?5:1);const inst=new T.InstancedMesh(geo,material,count),dummy=new T.Object3D();let idx=0;
+for(const [x,y,z,q] of leaves){const a=rand()*6.283;for(let k=0;k<(pink?5:1);k++){const t=a+k*6.283/5;dummy.position.set(x+(pink?Math.cos(t)*.027:0),y+(pink?Math.sin(t)*.027:0),z);dummy.rotation.set(rand()*.9,rand()*6.283,t);dummy.scale.set(pink?.022:.045,pink?.041:.085,pink?.012:.012);dummy.updateMatrix();inst.setMatrixAt(idx,dummy.matrix);inst.setColorAt(idx,new T.Color(palette[Math.floor(rand()*palette.length)]));idx++}}
+inst.castShadow=true;inst.receiveShadow=true;g.add(inst);
+for(let i=0;i<5;i++){const a=i*6.283/5;branch([0,.14,0],[Math.cos(a)*.25,.015,Math.sin(a)*.25],.035,bark,g)}
+}
 for(const [x,z,s,p] of [[-3.8,-2.6,1.2,true],[-.6,-3.7,1.25,true],[3.9,-.8,1.05,false],[3.9,2.8,.8,true],[-4,.1,1,false],[-1.5,3.8,.85,true],[1.2,3.9,.8,false]])tree(x,z,s,p);
 for(let i=0;i<16;i++){const x=-4.3+rand()*.55,z=-1.5+rand()*3;const h=1.1+rand()*1.1;cyl(.035,.045,h,0x77974d,x,h/2,z);for(let j=.3;j<h;j+=.35)cyl(.049,.049,.025,0x9aaf70,x,j,z)}
 for(let i=0;i<65;i++){const a=rand()*Math.PI*2,r=4.2+rand()*.7;oval(Math.cos(a)*r,.07,Math.sin(a)*r,.13+rand()*.15,.08+rand()*.1,.12+rand()*.15,i%3?0x667e4e:0x9caa72)}
