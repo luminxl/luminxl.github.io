@@ -26,7 +26,7 @@ const targets=[];function group(x,z,id,label){const g=new T.Group();g.position.s
 const wood=0x76503a,red=0x9e4635,tile=0x343a3a;
 function roof(g,w,d,y){const vertices=[],indices=[];const n=24;for(let i=0;i<=n;i++){const t=i/n*2-1;for(const x of [-w/2,w/2])vertices.push(x,y+.63*Math.pow(1-Math.abs(t),1.65)+.10*Math.pow(Math.abs(t),8),t*d/2)}for(let i=0;i<n;i++){let k=i*2;indices.push(k,k+1,k+2,k+1,k+3,k+2)}const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setIndex(indices);geo.computeVertexNormals();const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:tile,side:T.DoubleSide,roughness:.7}));m.castShadow=true;g.add(m);for(let i=0;i<=22;i++){const x=-w/2+w*i/22;for(let j=0;j<12;j++){const t=j/12*2-1,u=(j+1)/12*2-1;const h=t=>y+.63*Math.pow(1-Math.abs(t),1.65)+.10*Math.pow(Math.abs(t),8);branch([x,h(t)+.025,t*d/2],[x,h(u)+.025,u*d/2],.026,tile,g)}}branch([-w/2-.06,y+.65,0],[w/2+.06,y+.65,0],.07,tile,g)}
 const tea=group(-2.6,-1.8,'about','Tea house · About me');box(2.45,.18,1.9,wood,0,.1,0,tea);box(1.95,1.18,1.45,0xe8dcc1,0,.77,0,tea);for(const x of [-.96,-.32,.32,.96])box(.075,1.2,.08,wood,x,.77,.76,tea);for(let i=0;i<3;i++)box(1.95,.045,.06,wood,0,.36+i*.34,.77,tea);for(const x of [-1.1,1.1])for(const z of [-.85,.85])box(.12,1.45,.12,wood,x,.8,z,tea);roof(tea,2.8,2.15,1.53);for(let i=0;i<3;i++)box(.85,.08,.2,wood,0,.05+i*.055,1.3-i*.13,tea);
-const pagoda=group(2.65,-2.1,'chargedup','Pagoda · ChargedUp');box(1.65,.16,1.65,0xb7afa0,0,.08,0,pagoda);for(let i=0;i<3;i++){const w=1.25-i*.28,y=.18+i*.85;box(w,.62,w,0xe7d6b8,0,y+.31,0,pagoda);for(const x of [-w/2,w/2])for(const z of [-w/2,w/2])box(.09,.65,.09,red,x,y+.32,z,pagoda);roof(pagoda,w+.45,w+.45,y+.63)}cyl(.025,.06,.55,0xb39a58,0,3.15,0,pagoda);
+const pagoda=group(2.65,-2.1,null,'Pagoda');box(1.65,.16,1.65,0xb7afa0,0,.08,0,pagoda);for(let i=0;i<3;i++){const w=1.25-i*.28,y=.18+i*.85;box(w,.62,w,0xe7d6b8,0,y+.31,0,pagoda);for(const x of [-w/2,w/2])for(const z of [-w/2,w/2])box(.09,.65,.09,red,x,y+.32,z,pagoda);roof(pagoda,w+.45,w+.45,y+.63)}cyl(.025,.06,.55,0xb39a58,0,3.15,0,pagoda);
 const gate=group(2.9,1.8,'movesg','Torii gate · MoveSG');for(const x of [-.65,.65]){cyl(.085,.105,1.65,red,x,.85,0,gate);cyl(.13,.13,.22,tile,x,.11,0,gate)}box(1.75,.12,.16,red,0,1.48,0,gate);box(2.05,.15,.22,red,0,1.85,0,gate);box(2.2,.07,.25,tile,0,1.96,0,gate);box(.16,.3,.09,wood,0,1.66,0,gate);
 const zen=group(-2.9,2.05,'seam','Zen garden · Seam Carving');box(1.9,.07,1.55,0xd9cdb0,0,.04,0,zen);for(const x of [-.96,.96])box(.09,.12,1.65,wood,x,.09,0,zen);for(const z of [-.8,.8])box(2,.12,.09,wood,0,.09,z,zen);for(let i=0;i<8;i++){const z=-.63+i*.18;branch([-.8,.085,z],[.8,.085,z],.009,0xb3a78e,zen)}oval(-.35,.25,-.2,.32,.29,.25,0x777b70,zen);oval(.35,.16,.25,.24,.16,.21,0x92978a,zen);
 // Architectural joinery, shoji lattice, eave brackets and stone foundations.
@@ -66,11 +66,11 @@ batchPlants(foliage,'leaf');batchPlants(petals,'petal');batchPlants(centres,'cen
 for(let i=0;i<9;i++){const a=-2.7+i*.33;const m=oval(Math.cos(a)*3.5,.035,Math.sin(a)*3.5,.24,.055,.17,0xb6b3a3);m.rotation.y=a}
 for(const [x,z] of [[-1.8,-.9],[1.9,2.5],[-.9,3.1]]){cyl(.18,.23,.12,0x929589,x,.06,z);cyl(.08,.12,.45,0x929589,x,.34,z);box(.28,.26,.28,0x858a7d,x,.65,z);box(.12,.13,.025,0xe6bd76,x,.65,z+.15);cyl(.05,.25,.17,0x777e72,x,.86,z,root,4)}
 // A small Japanese roadside charging courtyard, connected to the project.
-const charging=group(5.55,.45,'chargedup','EV charging courtyard · ChargedUp');charging.rotation.y=-.16;
+const charging=group(5.55,.45,null,'EV charging courtyard');charging.rotation.y=-.16;
 box(2.8,.07,3.25,0x99978a,0,.025,0,charging);
 for(let i=0;i<9;i++)for(let j=0;j<7;j++)box(.29,.025,.42,[0xb5b1a2,0xa9a99d,0xbcb6a7][(i+j)%3],-1.2+j*.4,.072,-1.43+i*.35,charging);
 for(const x of [-.93,.93])box(.035,.012,2.35,0xe9e1c9,x,.092,.12,charging);
-const car=new T.Group();charging.add(car);car.position.set(0,.1,.35);
+const car=new T.Group();car.userData={id:'chargedup',label:'Honda e · ChargedUp'};charging.add(car);car.position.set(0,.1,.35);
 const paint=0xf0f1ed,glass=0x25343a;
 const pearl=new T.MeshPhysicalMaterial({color:paint,metalness:.38,roughness:.26,clearcoat:1,clearcoatRoughness:.16});
 const black=new T.MeshPhysicalMaterial({color:0x171d21,metalness:.15,roughness:.23,clearcoat:1});
